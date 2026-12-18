@@ -1,0 +1,17 @@
+---
+import { faq } from '@/data/faq';
+---
+
+<section class="faq" id="duvidas">
+  <div class="faq__inner container">
+    <h2 class="faq__title">Perguntas frequentes</h2>
+    <div class="faq__list">
+      {faq.map(({ question, answer }) => (
+        <details class="faq__item" name="faq">
+          <summary class="faq__question">{question}</summary>
+          <p class="faq__answer">{answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

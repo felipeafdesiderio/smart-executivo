@@ -1,0 +1,10 @@
+@use 'sass:math';
+
+/// Tamanho fluido entre telas de 22.5rem (360px) e 80rem (1280px).
+/// Recebe valores em rem: fluid(2rem, 4rem)
+@function fluid($min, $max, $from: 22.5rem, $to: 80rem) {
+  $slope: math.div($max - $min, $to - $from);
+  $base: $min - $slope * $from;
+
+  @return clamp(#{$min}, #{$base} + #{$slope * 100vw}, #{$max});
+}

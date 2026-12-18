@@ -1,0 +1,37 @@
+---
+import { site } from '@/config/site';
+import { whatsappUrl } from '@/lib/whatsapp';
+
+const place = [site.city, site.state].filter(Boolean).join(', ');
+---
+
+<footer class="footer">
+  <div class="footer__inner container">
+    <p class="footer__name">{site.name}</p>
+    {place && <p>{place}</p>}
+    <ul class="footer__links">
+      <li>
+        <a class="footer__link" href={whatsappUrl()}>
+          WhatsApp
+        </a>
+      </li>
+      {site.email && (
+        <li>
+          <a class="footer__link" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+        </li>
+      )}
+      {site.instagram && (
+        <li>
+          <a class="footer__link" href={site.instagram}>
+            Instagram
+          </a>
+        </li>
+      )}
+    </ul>
+    <p class="footer__legal">
+      © {new Date().getFullYear()} {site.name}
+    </p>
+  </div>
+</footer>

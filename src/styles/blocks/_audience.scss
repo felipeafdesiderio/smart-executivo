@@ -1,0 +1,47 @@
+@use '../abstracts' as *;
+
+.audience {
+  color: var(--color-on-night);
+  background-color: var(--color-night);
+
+  &__inner {
+    padding-block: var(--space-section);
+  }
+
+  &__title {
+    max-width: 26ch;
+    font-size: #{fluid(1.75rem, 3.25rem)};
+  }
+
+  &__groups {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: #{fluid(3rem, 6rem)};
+
+    @include up('md') {
+      grid-template-columns: 1fr 1fr;
+      gap: #{fluid(2rem, 6rem)};
+    }
+  }
+
+  &__name {
+    font-size: var(--text-lg);
+    letter-spacing: -0.01em;
+  }
+
+  &__text {
+    max-width: 44ch;
+    margin-top: var(--space-1);
+    color: var(--color-on-night-muted);
+  }
+
+  &__list {
+    margin-top: var(--space-3);
+  }
+
+  &__item {
+    padding-block: 0.875rem;
+    font-size: var(--text-lg);
+    border-top: 1px solid rgb(244 247 251 / 22%);
+  }
+}

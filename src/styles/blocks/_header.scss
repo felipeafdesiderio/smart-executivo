@@ -1,0 +1,85 @@
+@use '../abstracts' as *;
+
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  color: var(--color-on-night);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-2);
+  }
+
+  &__logo {
+    font-size: var(--text-lg);
+    font-stretch: 118%;
+    font-weight: 650;
+    color: inherit;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  &__toggle {
+    min-height: 2.75rem;
+    padding-inline: var(--space-2);
+    cursor: pointer;
+    background: none;
+    border: 1px solid currentcolor;
+    border-radius: var(--radius);
+
+    @include up('md') {
+      display: none;
+    }
+  }
+
+  &__nav {
+    display: none;
+    flex-basis: 100%;
+
+    &--open {
+      display: block;
+      padding: var(--space-1) var(--space-2);
+      margin-top: var(--space-1);
+      background-color: var(--color-night-soft);
+      border-radius: var(--radius);
+    }
+
+    @include up('md') {
+      display: block;
+      flex-basis: auto;
+      padding: 0;
+      margin: 0;
+      background: none;
+    }
+  }
+
+  &__list {
+    display: grid;
+
+    @include up('md') {
+      display: flex;
+      gap: var(--space-4);
+    }
+  }
+
+  &__link {
+    display: block;
+    padding-block: 0.625rem;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.375em;
+    }
+
+    &--cta {
+      font-weight: 600;
+      color: var(--color-accent);
+    }
+  }
+}

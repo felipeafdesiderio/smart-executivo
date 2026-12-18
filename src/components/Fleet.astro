@@ -1,0 +1,80 @@
+---
+import { getImage } from 'astro:assets';
+import { fleet, framesOf } from '@/data/fleet';
+
+const size = { width: 1400, height: 840, format: 'webp' } as const;
+const cars = await Promise.all(
+  fleet.map(async (car) => {
+    const photo = await getImage({ src: car.photo, ...size });
+    const frames = await Promise.all(
+      framesOf(car.id).map((src) => getImage({ src, ...size, fit: 'cover' })),
+    );
+    const source = {
+      photo: photo.src,
+      depth: car.depth.src,
+      frames: frames.map((frame) => frame.src),
+    };
+    return { ...car, source };
+  }),
+);
+---
+
+<section class="fleet" id="frota" data-fleet>
+  <div class="fleet__inner container">
+    <h2 class="fleet__title">Quatro carros, todos pretos</h2>
+
+    <div class="fleet__names" role="group" aria-label="Escolha o carro">
+      {cars.map(({ id, name, source }, index) => (
+        <button
+          class="fleet__name"
+          type="button"
+          aria-pressed={index === 0 ? 'true' : 'false'}
+          data-fleet-button={id}
+          data-source={JSON.stringify(source)}
+        >
+          {name}
+        </button>
+      ))}
+    </div>
+
+    <div class="fleet__stage" data-fleet-stage>
+      {cars.map(({ id, name, source }, index) => (
+        <img
+          class:list={['fleet__photo', index === 0 && 'fleet__photo--active']}
+          src={source.frames[0] ?? source.photo}
+          alt={`${name} preto, foto ilustrativa`}
+          width={size.width}
+          height={size.height}
+          loading="lazy"
+          decoding="async"
+          data-fleet-photo={id}
+        />
+      ))}
+      <canvas class="fleet__canvas" data-fleet-canvas aria-hidden="true"></canvas>
+      <p class="fleet__hint">Arraste para girar</p>
+    </div>
+
+    <div class="fleet__panels" aria-live="polite">
+      {cars.map(({ id, name, year, use, details }, index) => (
+        <div
+          class:list={['fleet__panel', index === 0 && 'fleet__panel--active']}
+          data-fleet-panel={id}
+        >
+          <h3 class="fleet__model">{[name, year].filter(Boolean).join(' ')}</h3>
+          <p class="fleet__use">{use}</p>
+          <ul class="fleet__details">
+            {details.map((detail) => (
+              <li>{detail}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <p class="fleet__note">Fotos ilustrativas dos modelos.</p>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/fleet';
+</script>

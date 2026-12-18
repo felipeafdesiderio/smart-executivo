@@ -1,0 +1,36 @@
+---
+import Clock from '@/components/Clock.astro';
+import { day } from '@/data/day';
+---
+
+<section class="day" id="dia" data-day data-sky={day[0].sky}>
+  <div class="day__inner container">
+    <div class="day__aside">
+      <h2 class="day__title">O dia tem 24 horas. A gente atende em todas.</h2>
+      <Clock class="day__clock" time={day[0].time} />
+      <div class="day__track" aria-hidden="true">
+        <span class="day__marker" data-day-marker></span>
+      </div>
+    </div>
+    <ol class="day__list">
+      {day.map(({ time, sky, title, text }, index) => (
+        <li
+          class:list={['day__item', index === 0 && 'day__item--active']}
+          data-day-item
+          data-time={time}
+          data-sky-name={sky}
+        >
+          <time class="day__hour" datetime={time}>
+            {time}
+          </time>
+          <h3 class="day__name">{title}</h3>
+          <p class="day__text">{text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/day';
+</script>

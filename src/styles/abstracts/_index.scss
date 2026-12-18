@@ -1,0 +1,4 @@
+// Só ferramentas do Sass: nada aqui gera CSS sozinho.
+// Uso em qualquer bloco: @use '../abstracts' as *;
+@forward 'breakpoints';
+@forward 'functions';

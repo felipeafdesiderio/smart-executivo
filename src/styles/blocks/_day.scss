@@ -1,0 +1,155 @@
+@use '../abstracts' as *;
+@use 'sass:list';
+
+$skies: (
+  'night': (
+    #16263d,
+    #f4f7fb,
+  ),
+  'morning': (
+    #f6c79a,
+    #0d1826,
+  ),
+  'noon': (
+    #d5e5f3,
+    #0d1826,
+  ),
+  'dusk': (
+    #6a4a5c,
+    #fff,
+  ),
+  'late': (
+    #0a1424,
+    #f4f7fb,
+  ),
+);
+
+.day {
+  transition:
+    background-color 700ms ease,
+    color 500ms ease;
+
+  @each $name, $colors in $skies {
+    &[data-sky='#{$name}'] {
+      color: #{list.nth($colors, 2)};
+      background-color: #{list.nth($colors, 1)};
+    }
+  }
+
+  &__inner {
+    padding-block: var(--space-section);
+
+    @include up('md') {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: var(--space-4);
+      padding-block: 0;
+    }
+  }
+
+  &__aside {
+    @include up('md') {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      align-self: start;
+      justify-content: center;
+      height: 100svh;
+    }
+  }
+
+  &__title {
+    max-width: 16ch;
+    font-size: var(--text-xl);
+  }
+
+  &__clock {
+    display: none;
+    margin-top: var(--space-4);
+    font-size: var(--text-clock);
+
+    @include up('md') {
+      display: inline-flex;
+    }
+  }
+
+  // Linha das 24 horas: o ponto marca a hora da cena atual.
+  &__track {
+    display: none;
+    width: min(100%, 30rem);
+    height: 1px;
+    margin-top: var(--space-4);
+    background-color: currentcolor;
+
+    @include up('md') {
+      display: block;
+    }
+  }
+
+  &__marker {
+    display: block;
+    width: 100%;
+
+    &::before {
+      display: block;
+      width: 0.875rem;
+      height: 0.875rem;
+      content: '';
+      background-color: currentcolor;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 700ms var(--ease-in-out);
+    }
+  }
+
+  &__list {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+
+    @include up('md') {
+      gap: 0;
+      padding-block: 18svh;
+      margin-top: 0;
+    }
+  }
+
+  &__item {
+    @include up('md') {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 64svh;
+      opacity: 0.35;
+      transition: opacity 300ms var(--ease-out);
+    }
+
+    &--active {
+      opacity: 1;
+    }
+  }
+
+  &__hour {
+    font-size: var(--text-lg);
+    font-variant-numeric: tabular-nums;
+
+    @include up('md') {
+      display: none;
+    }
+  }
+
+  &__name {
+    font-size: var(--text-xl);
+  }
+
+  &__text {
+    max-width: 38ch;
+    margin-top: var(--space-2);
+    font-size: var(--text-lg);
+    line-height: 1.5;
+  }
+}

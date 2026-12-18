@@ -1,0 +1,38 @@
+@use '../abstracts' as *;
+
+.footer {
+  padding-block: var(--space-4);
+  color: var(--color-on-night);
+  background-color: var(--color-night);
+  border-top: 1px solid rgb(244 247 251 / 18%);
+
+  &__inner {
+    display: grid;
+    gap: var(--space-2);
+
+    @include up('md') {
+      grid-auto-flow: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__name {
+    font-weight: 650;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+  }
+
+  &__link {
+    color: inherit;
+    text-underline-offset: 0.25em;
+  }
+
+  &__legal {
+    font-size: var(--text-sm);
+  }
+}

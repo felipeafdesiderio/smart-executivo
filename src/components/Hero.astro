@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import poster from '@/assets/abertura.jpg';
+import Button from '@/components/Button.astro';
+import Clock from '@/components/Clock.astro';
+import { ARRIVAL_LEAD } from '@/config/site';
+---
+
+<section class="hero" data-hero>
+  <div class="hero__stage">
+    <Image
+      class="hero__poster"
+      src={poster}
+      alt=""
+      widths={[640, 1024, 1600]}
+      sizes="100vw"
+      loading="lazy"
+    />
+    <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+
+    <div class="hero__inner container">
+      <div class="hero__copy hero__copy--first" data-hero-copy>
+        <h1 class="hero__title">Seu motorista chega {ARRIVAL_LEAD} minutos antes</h1>
+        <p class="hero__text">
+          Transporte executivo 24 horas, para empresas e pessoas. Saímos de Indaiatuba e
+          buscamos você em qualquer cidade.
+        </p>
+        <div class="hero__actions">
+          <Button class="hero__action" href="#orcamento">
+            Pedir orçamento
+          </Button>
+          <Button class="hero__action" href="#frota" variant="outline">
+            Ver a frota
+          </Button>
+        </div>
+      </div>
+      <p class="hero__copy hero__copy--next" data-hero-copy>
+        Você termina o café. O carro já está na porta.
+      </p>
+      <p class="hero__copy hero__copy--next" data-hero-copy>
+        Às seis, é só entrar.
+      </p>
+    </div>
+
+    <div class="hero__time container">
+      <Clock class="hero__clock" time="05:40" />
+      <p class="hero__status">
+        <span class="hero__status-text" data-hero-status>
+          Motorista no local
+        </span>
+        <span class="hero__status-note">Seu horário: 06:00</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/hero';
+</script>

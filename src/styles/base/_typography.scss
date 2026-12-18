@@ -1,0 +1,21 @@
+body {
+  font-family: var(--font-base);
+  font-size: var(--text-md);
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-white);
+}
+
+h1,
+h2,
+h3 {
+  font-stretch: 118%;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}

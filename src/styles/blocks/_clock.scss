@@ -1,0 +1,31 @@
+.clock {
+  display: inline-flex;
+  font-weight: 500;
+  font-stretch: 112%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.03em;
+
+  &__digit {
+    height: 1em;
+    overflow: hidden;
+  }
+
+  &__strip {
+    display: block;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 600ms var(--ease-in-out);
+    }
+  }
+
+  &__number {
+    display: block;
+    height: 1em;
+    line-height: 1;
+  }
+
+  &__colon {
+    transform: translateY(-0.07em);
+  }
+}

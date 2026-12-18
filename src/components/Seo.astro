@@ -1,0 +1,52 @@
+---
+import { isLive, site } from '@/config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title, description = site.description, noindex = false } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : site.title;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const image = site.ogImage ? new URL(site.ogImage, Astro.site).href : undefined;
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.name,
+  description: site.description,
+  url: Astro.site?.href,
+  telephone: `+${site.whatsapp}`,
+  email: site.email || undefined,
+  openingHours: 'Mo-Su 00:00-23:59',
+  image,
+  address: site.city
+    ? {
+        '@type': 'PostalAddress',
+        addressLocality: site.city,
+        addressRegion: site.state || undefined,
+        addressCountry: 'BR',
+      }
+    : undefined,
+  sameAs: site.instagram ? [site.instagram] : undefined,
+};
+const jsonLd = JSON.stringify(business).replaceAll('<', '\\u003c');
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+{(noindex || !isLive) && <meta name="robots" content="noindex" />}
+<link rel="canonical" href={canonical} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale.replace('-', '_')} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+{image && <meta property="og:image" content={image} />}
+<meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+
+{isLive && <script is:inline type="application/ld+json" set:html={jsonLd} />}

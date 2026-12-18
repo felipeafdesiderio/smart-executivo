@@ -1,0 +1,150 @@
+@use '../abstracts' as *;
+
+.hero {
+  color: var(--color-on-night);
+  background-color: var(--color-night);
+  transition: color 500ms ease;
+
+  // Céu claro: o texto escurece para continuar legível.
+  &--dawn {
+    color: var(--color-text);
+  }
+
+  &__stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    min-height: 34rem;
+    overflow: clip;
+    background: linear-gradient(#0f1d31, #1f3049 34%, #4a4a5e 47%, #0b121d 49%);
+  }
+
+  &__canvas,
+  &__poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__canvas {
+    display: none;
+  }
+
+  &__poster {
+    object-fit: cover;
+    object-position: 72% 50%;
+  }
+
+  &__inner {
+    position: relative;
+    display: grid;
+    flex: 1;
+    padding-top: 6.5rem;
+
+    @include up('md') {
+      align-items: center;
+      padding-top: 4rem;
+    }
+  }
+
+  &__copy {
+    grid-area: 1 / 1;
+
+    &--first {
+      max-width: 38rem;
+    }
+
+    &--next {
+      display: none;
+      max-width: 11ch;
+      font-size: #{fluid(2.375rem, 3.75rem)};
+      font-stretch: 118%;
+      font-weight: 600;
+      line-height: 1.04;
+      text-wrap: balance;
+      letter-spacing: -0.03em;
+    }
+  }
+
+  &__title {
+    font-size: var(--text-2xl);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  &__text {
+    max-width: 34ch;
+    margin-block: var(--space-2) var(--space-3);
+    font-size: var(--text-lg);
+    line-height: 1.45;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  // Cabe em uma linha nos celulares menores, sem cobrir o carro.
+  &__action {
+    padding-inline: 1.25rem;
+
+    @include up('sm') {
+      padding-inline: 1.75rem;
+    }
+  }
+
+  &__time {
+    position: relative;
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    padding-bottom: var(--space-3);
+  }
+
+  &__clock {
+    font-size: #{fluid(3rem, 5.5rem)};
+  }
+
+  &__status {
+    display: grid;
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+
+  &__status-text {
+    font-size: var(--text-md);
+    font-weight: 600;
+  }
+}
+
+// Com movimento liberado, a abertura ganha rolagem e cena 3D.
+.has-motion .hero:not(.hero--static) {
+  height: 340svh;
+
+  .hero__stage {
+    position: sticky;
+    top: 0;
+  }
+
+  .hero__poster {
+    display: none;
+  }
+
+  .hero__canvas {
+    display: block;
+    opacity: 0;
+    transition: opacity 500ms var(--ease-out);
+  }
+
+  .hero__copy--next {
+    display: block;
+    visibility: hidden;
+  }
+}
+
+.has-motion .hero--ready:not(.hero--static) .hero__canvas {
+  opacity: 1;
+}

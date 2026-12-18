@@ -1,0 +1,20 @@
+@use 'sass:map';
+
+$breakpoints: (
+  'sm': 36rem,
+  'md': 48rem,
+  'lg': 64rem,
+  'xl': 80rem,
+);
+
+/// Mobile first: aplica os estilos a partir do breakpoint.
+/// @example scss  @include up('md') { ... }
+@mixin up($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Breakpoint "#{$name}" não existe. Use: #{map.keys($breakpoints)}.';
+  }
+
+  @media (width >= #{map.get($breakpoints, $name)}) {
+    @content;
+  }
+}
