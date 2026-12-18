@@ -25,6 +25,17 @@ $skies: (
 );
 
 .day {
+  // O ponto da linha do tempo não pode alargar a página.
+  overflow-x: clip;
+
+  --dial-space: var(--space-3);
+  --dial-gap: 0;
+
+  @include up('md') {
+    --dial-space: 0;
+    --dial-gap: var(--space-4);
+  }
+
   transition:
     background-color 700ms ease,
     color 500ms ease;
@@ -47,7 +58,10 @@ $skies: (
     }
   }
 
+  // No celular o título rola normalmente e só o relógio fica preso no topo.
   &__aside {
+    display: contents;
+
     @include up('md') {
       position: sticky;
       top: 0;
@@ -64,26 +78,33 @@ $skies: (
     font-size: var(--text-xl);
   }
 
-  &__clock {
+  // Sem JavaScript o relógio não anda, então o celular mostra só as horas.
+  &__dial {
     display: none;
-    margin-top: var(--space-4);
-    font-size: var(--text-clock);
 
     @include up('md') {
-      display: inline-flex;
+      display: block;
+      margin-top: var(--space-4);
+    }
+  }
+
+  &__clock {
+    font-size: clamp(4.5rem, 23vw, 7.5rem);
+
+    @include up('md') {
+      font-size: var(--text-clock);
     }
   }
 
   // Linha das 24 horas: o ponto marca a hora da cena atual.
   &__track {
-    display: none;
     width: min(100%, 30rem);
     height: 1px;
-    margin-top: var(--space-4);
+    margin-top: var(--space-3);
     background-color: currentcolor;
 
     @include up('md') {
-      display: block;
+      margin-top: var(--space-4);
     }
   }
 
@@ -127,10 +148,6 @@ $skies: (
       opacity: 0.35;
       transition: opacity 300ms var(--ease-out);
     }
-
-    &--active {
-      opacity: 1;
-    }
   }
 
   &__hour {
@@ -151,5 +168,50 @@ $skies: (
     margin-top: var(--space-2);
     font-size: var(--text-lg);
     line-height: 1.5;
+  }
+
+  // Com JavaScript, o celular ganha a mesma cena do computador.
+  &--live {
+    .day__inner {
+      padding-bottom: 0;
+    }
+
+    // O relógio herda a cor do céu e cobre os textos que passam por baixo.
+    .day__inner,
+    .day__aside {
+      background-color: inherit;
+    }
+
+    .day__dial {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: block;
+      padding-block: var(--dial-space);
+      margin-top: var(--dial-gap);
+      background-color: inherit;
+    }
+
+    .day__list {
+      gap: 0;
+      margin-top: 0;
+    }
+
+    .day__hour {
+      display: none;
+    }
+
+    .day__item {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 62svh;
+      opacity: 0.25;
+      transition: opacity 300ms var(--ease-out);
+    }
+
+    .day__item--active {
+      opacity: 1;
+    }
   }
 }
