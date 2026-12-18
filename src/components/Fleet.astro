@@ -1,22 +1,6 @@
 ---
-import { getImage } from 'astro:assets';
-import { fleet, framesOf } from '@/data/fleet';
-
-const size = { width: 1400, height: 840, format: 'webp' } as const;
-const cars = await Promise.all(
-  fleet.map(async (car) => {
-    const photo = await getImage({ src: car.photo, ...size });
-    const frames = await Promise.all(
-      framesOf(car.id).map((src) => getImage({ src, ...size, fit: 'cover' })),
-    );
-    const source = {
-      photo: photo.src,
-      depth: car.depth.src,
-      frames: frames.map((frame) => frame.src),
-    };
-    return { ...car, source };
-  }),
-);
+import { Image } from 'astro:assets';
+import { fleet } from '@/data/fleet';
 ---
 
 <section class="fleet" id="frota" data-fleet>
@@ -24,13 +8,12 @@ const cars = await Promise.all(
     <h2 class="fleet__title">Quatro carros, todos pretos</h2>
 
     <div class="fleet__names" role="group" aria-label="Escolha o carro">
-      {cars.map(({ id, name, source }, index) => (
+      {fleet.map(({ id, name }, index) => (
         <button
           class="fleet__name"
           type="button"
           aria-pressed={index === 0 ? 'true' : 'false'}
           data-fleet-button={id}
-          data-source={JSON.stringify(source)}
         >
           {name}
         </button>
@@ -38,24 +21,23 @@ const cars = await Promise.all(
     </div>
 
     <div class="fleet__stage" data-fleet-stage>
-      {cars.map(({ id, name, source }, index) => (
-        <img
+      {fleet.map(({ id, name, photo }, index) => (
+        <Image
           class:list={['fleet__photo', index === 0 && 'fleet__photo--active']}
-          src={source.frames[0] ?? source.photo}
+          src={photo}
           alt={`${name} preto, foto ilustrativa`}
-          width={size.width}
-          height={size.height}
-          loading="lazy"
-          decoding="async"
+          widths={[480, 800, photo.width]}
+          sizes="(width >= 48rem) 60vw, 100vw"
           data-fleet-photo={id}
         />
       ))}
-      <canvas class="fleet__canvas" data-fleet-canvas aria-hidden="true"></canvas>
-      <p class="fleet__hint">Arraste para girar</p>
+      <div class="fleet__shine" data-fleet-shine aria-hidden="true">
+        <span class="fleet__light" data-fleet-light></span>
+      </div>
     </div>
 
     <div class="fleet__panels" aria-live="polite">
-      {cars.map(({ id, name, year, use, details }, index) => (
+      {fleet.map(({ id, name, year, use, details }, index) => (
         <div
           class:list={['fleet__panel', index === 0 && 'fleet__panel--active']}
           data-fleet-panel={id}

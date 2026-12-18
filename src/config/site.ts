@@ -11,8 +11,8 @@ export const site = {
     'Transporte executivo com motorista em Indaiatuba, 24 horas. O motorista chega 20 minutos antes, em carro preto, para empresas e pessoas.',
   locale: 'pt-BR',
 
-  /** TODO: só dígitos, com DDI e DDD. Ex.: 5511987654321 */
-  whatsapp: PLACEHOLDER_WHATSAPP,
+  /** Só dígitos, com DDI e DDD. */
+  whatsapp: '5519991622441',
   whatsappMessage: 'Olá! Gostaria de um orçamento de transporte executivo.',
 
   /** TODO: preencher. Campos vazios não aparecem no site. */

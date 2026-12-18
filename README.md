@@ -45,8 +45,7 @@ docs/                ficha da frota e origem das fotos
 | `scripts/hero-scene.ts` | Céu, asfalto, faróis e câmera da abertura                     |
 | `scripts/hero.ts`       | Liga a rolagem à cena com GSAP ScrollTrigger                  |
 | `scripts/day.ts`        | Troca a hora e a cor do céu em "um dia"                       |
-| `scripts/fleet.ts`      | Troca de carro, arraste e teclado na frota                    |
-| `scripts/car-viewer.ts` | Gira a foto do carro em relevo, ou uma sequência de 360 graus |
+| `scripts/fleet.ts`      | Chegada, saída e reflexo de luz dos carros da frota           |
 | `scripts/quote.ts`      | Calcula a chegada do motorista e monta a mensagem do WhatsApp |
 
 Quem prefere menos movimento, ou usa navegador sem WebGL ou JavaScript, vê `assets/abertura.jpg` no lugar da cena. Ao mudar o carro ou as cores do céu, gere essa imagem de novo.
