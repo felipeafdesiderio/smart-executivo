@@ -1,0 +1,176 @@
+@use '../abstracts' as *;
+
+.fleet {
+  background-color: var(--color-day);
+
+  &__inner {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-section);
+
+    @include up('md') {
+      grid-template:
+        'title title' auto
+        'stage names' auto
+        'stage panel' 1fr
+        'note note' auto / 1.9fr 1fr;
+      gap: var(--space-4) #{fluid(2rem, 5rem)};
+    }
+  }
+
+  &__title {
+    font-size: var(--text-xl);
+
+    @include up('md') {
+      grid-area: title;
+    }
+  }
+
+  &__names {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--space-2);
+
+    @include up('md') {
+      display: block;
+      grid-area: names;
+    }
+  }
+
+  &__name {
+    display: block;
+    width: 100%;
+    padding: 0.625rem 0;
+    font-size: var(--text-md);
+    font-stretch: 112%;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-text-muted);
+    text-align: left;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+    background: none;
+    border: 0;
+
+    @include up('md') {
+      font-size: #{fluid(1.375rem, 2rem)};
+    }
+
+    &[aria-pressed='true'] {
+      color: var(--color-text);
+    }
+
+    &:hover {
+      color: var(--color-text);
+    }
+  }
+
+  &__stage {
+    position: relative;
+    aspect-ratio: 5 / 3;
+
+    // A foto tem margem transparente: o palco avança para o carro ficar maior.
+    margin-inline: calc(-1 * var(--space-2));
+
+    @include up('md') {
+      grid-area: stage;
+      align-self: center;
+      margin-inline: -6% -4%;
+    }
+  }
+
+  &__photo,
+  &__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__photo {
+    display: none;
+
+    &--active {
+      display: block;
+    }
+  }
+
+  &__canvas,
+  &__hint {
+    visibility: hidden;
+  }
+
+  &__hint {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    text-align: center;
+    pointer-events: none;
+  }
+
+  &__panels {
+    display: grid;
+
+    @include up('md') {
+      grid-area: panel;
+      align-content: end;
+    }
+  }
+
+  &__panel {
+    display: grid;
+    visibility: hidden;
+    grid-area: 1 / 1;
+    gap: var(--space-1) var(--space-4);
+    align-content: start;
+
+    &--active {
+      visibility: visible;
+    }
+  }
+
+  &__model {
+    font-size: var(--text-lg);
+    letter-spacing: -0.01em;
+  }
+
+  &__use {
+    max-width: 46ch;
+  }
+
+  &__details {
+    color: var(--color-text-muted);
+  }
+
+  &__note {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+
+    @include up('md') {
+      grid-area: note;
+    }
+  }
+
+  // Com WebGL disponível, a foto vira relevo e pode ser girada.
+  &--3d &__canvas,
+  &--3d &__hint {
+    visibility: visible;
+  }
+
+  &--3d &__photo {
+    visibility: hidden;
+  }
+
+  &--3d &__stage {
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+  }
+
+  &--3d &__stage--dragging {
+    cursor: grabbing;
+  }
+}

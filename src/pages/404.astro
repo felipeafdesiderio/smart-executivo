@@ -1,0 +1,14 @@
+---
+import Button from '@/components/Button.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Página não encontrada" noindex>
+  <section class="message">
+    <div class="container">
+      <h1 class="message__title">Página não encontrada</h1>
+      <p class="message__text">O endereço pode ter mudado ou estar incorreto.</p>
+      <Button href="/">Voltar ao início</Button>
+    </div>
+  </section>
+</BaseLayout>

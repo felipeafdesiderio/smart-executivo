@@ -1,0 +1,35 @@
+---
+const groups = [
+  {
+    title: 'Para a sua empresa',
+    text: 'Diretoria, equipe, clientes e visitantes transportados com o mesmo padrão, do primeiro ao último trajeto.',
+    items: ['Nota fiscal', 'Faturamento mensal', 'Empresas de qualquer porte'],
+  },
+  {
+    title: 'Para você e sua família',
+    text: 'Buscamos em casa, no condomínio ou onde você estiver. Não precisa ter empresa.',
+    items: ['Pix, cartão ou dinheiro', 'Atendimento 24 horas', 'Ida, volta ou viagem'],
+  },
+];
+---
+
+<section class="audience" id="para-quem">
+  <div class="audience__inner container">
+    <h2 class="audience__title">
+      Carro preto, pontualidade e motoristas bem vestidos, homens e mulheres.
+    </h2>
+    <div class="audience__groups">
+      {groups.map(({ title, text, items }) => (
+        <article class="audience__group">
+          <h3 class="audience__name">{title}</h3>
+          <p class="audience__text">{text}</p>
+          <ul class="audience__list">
+            {items.map((item) => (
+              <li class="audience__item">{item}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

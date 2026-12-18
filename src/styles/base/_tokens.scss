@@ -1,0 +1,41 @@
+@use '../abstracts' as *;
+
+// Identidade visual do site. Para trocar a marca, comece por aqui.
+:root {
+  // Cores: da madrugada ao dia
+  --color-night: #0a1424;
+  --color-night-soft: #16263d;
+  --color-dawn: #f6c79a;
+  --color-day: #e6edf4;
+  --color-white: #fff;
+  --color-accent: #ffcf8a;
+  --color-accent-hover: #ffdda9;
+  --color-text: #0d1826;
+  --color-text-muted: #46566a;
+  --color-on-night: #f4f7fb;
+  --color-on-night-muted: #b4c1d2;
+
+  // Tipografia
+  --font-base: 'Archivo Variable', system-ui, sans-serif;
+  --text-sm: 0.875rem;
+  --text-md: 1.0625rem;
+  --text-lg: #{fluid(1.125rem, 1.375rem)};
+  --text-xl: #{fluid(1.75rem, 2.875rem)};
+  --text-2xl: #{fluid(2.625rem, 4.125rem)};
+  --text-clock: #{fluid(4.5rem, 11rem)};
+
+  // Espaçamento
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-section: #{fluid(4.5rem, 8.5rem)};
+
+  // Layout
+  --container: 75rem;
+  --radius: 0.25rem;
+
+  // Movimento
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}

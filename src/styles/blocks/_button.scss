@@ -1,0 +1,42 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.625rem 1.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius);
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &--primary {
+    color: var(--color-text);
+    background-color: var(--color-accent);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background-color: var(--color-accent-hover);
+      }
+    }
+  }
+
+  &--outline {
+    color: inherit;
+    background-color: transparent;
+    border-color: currentcolor;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background-color: rgb(255 255 255 / 12%);
+      }
+    }
+  }
+}

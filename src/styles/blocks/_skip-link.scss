@@ -1,0 +1,12 @@
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  padding: var(--space-1) var(--space-2);
+  color: var(--color-text);
+  background-color: var(--color-accent);
+  transform: translateY(-110%);
+
+  &:focus {
+    transform: none;
+  }
+}

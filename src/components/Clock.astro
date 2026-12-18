@@ -1,0 +1,28 @@
+---
+interface Props {
+  time: string;
+  class?: string;
+}
+
+const { time, class: className } = Astro.props;
+const digits = '0123456789'.split('');
+---
+
+<span class:list={['clock', className]} data-clock={time} aria-hidden="true">
+  {time.split('').map((char) =>
+    char === ':' ? (
+      <span class="clock__colon">:</span>
+    ) : (
+      <span class="clock__digit">
+        <span
+          class="clock__strip"
+          style={`transform: translateY(${-10 * Number(char)}%)`}
+        >
+          {digits.map((digit) => (
+            <span class="clock__number">{digit}</span>
+          ))}
+        </span>
+      </span>
+    ),
+  )}
+</span>

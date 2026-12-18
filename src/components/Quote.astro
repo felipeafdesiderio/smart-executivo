@@ -1,0 +1,116 @@
+---
+import Button from '@/components/Button.astro';
+import Clock from '@/components/Clock.astro';
+import { ARRIVAL_LEAD, site } from '@/config/site';
+import { whatsappUrl } from '@/lib/whatsapp';
+---
+
+<section class="quote" id="orcamento">
+  <div class="quote__inner container">
+    <div class="quote__intro">
+      <h2 class="quote__title">Que horas você precisa sair?</h2>
+      <p class="quote__text">
+        Preencha o trajeto. A mensagem sai pronta no seu WhatsApp, e você confere antes de
+        enviar.
+      </p>
+      <div class="quote__arrival">
+        <Clock class="quote__clock" time="05:40" />
+        <p class="quote__note" data-quote-note aria-live="polite">
+          Motorista no local, {ARRIVAL_LEAD} minutos antes das 06:00
+        </p>
+      </div>
+    </div>
+
+    <form
+      class="quote__form"
+      data-quote
+      data-phone={site.whatsapp}
+      data-lead={ARRIVAL_LEAD}
+    >
+      <fieldset class="quote__choice">
+        <legend class="quote__legend">O que vamos levar?</legend>
+        <label class="quote__option">
+          <input
+            class="quote__radio"
+            type="radio"
+            name="tipo"
+            value="Passageiros"
+            checked
+          />
+          <span class="quote__chip">Pessoas</span>
+        </label>
+        <label class="quote__option">
+          <input class="quote__radio" type="radio" name="tipo" value="Encomenda" />
+          <span class="quote__chip">Encomenda</span>
+        </label>
+      </fieldset>
+
+      <label class="quote__field">
+        <span class="quote__label">Saindo de</span>
+        <input
+          class="quote__input"
+          name="origem"
+          required
+          maxlength="120"
+          placeholder="Rua, condomínio ou empresa"
+          autocomplete="street-address"
+        />
+      </label>
+      <label class="quote__field">
+        <span class="quote__label">Indo para</span>
+        <input
+          class="quote__input"
+          name="destino"
+          required
+          maxlength="120"
+          placeholder="Aeroporto, cidade ou endereço"
+        />
+      </label>
+      <label class="quote__field quote__field--half">
+        <span class="quote__label">Data</span>
+        <input class="quote__input" type="date" name="data" required />
+      </label>
+      <label class="quote__field quote__field--half">
+        <span class="quote__label">Horário de saída</span>
+        <input class="quote__input" type="time" name="hora" value="06:00" required />
+      </label>
+      <label class="quote__field" data-quote-people>
+        <span class="quote__label">Passageiros</span>
+        <input
+          class="quote__input"
+          type="number"
+          name="passageiros"
+          inputmode="numeric"
+          min="1"
+          max="99"
+          value="1"
+          required
+        />
+      </label>
+      <label class="quote__field" data-quote-people>
+        <span class="quote__label">Preferência de motorista</span>
+        <select class="quote__input" name="motorista">
+          <option value="">Sem preferência</option>
+          <option value="mulher">Mulher</option>
+          <option value="homem">Homem</option>
+        </select>
+        <span class="quote__help">Conforme a disponibilidade no horário.</span>
+      </label>
+      <label class="quote__check">
+        <input class="quote__box" type="checkbox" name="nota" value="sim" />
+        <span>É para empresa e preciso de nota fiscal</span>
+      </label>
+
+      <button class="button button--primary quote__submit" type="submit">
+        Abrir no WhatsApp
+      </button>
+      <noscript>
+        <Button href={whatsappUrl()}>Falar no WhatsApp</Button>
+      </noscript>
+    </form>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/quote';
+</script>
