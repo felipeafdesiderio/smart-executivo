@@ -13,10 +13,6 @@ O que foi feito nelas: enquadramento igual para todas e ajuste do tom de preto d
 | `sw4.png`       | 555 x 301        | Pequena: perde nitidez em telas grandes |
 | `spin.png`      | 1024 x 563       | Boa                                     |
 
-`profundidade/` guarda o relevo de cada foto, calculado com o Depth Anything V2 Small (licença Apache 2.0). Ao trocar uma foto, o relevo precisa ser calculado de novo.
-
-Para o giro completo com fotos próprias, veja `src/assets/frota/360/LEIA-ME.md`.
-
 ## Abertura
 
 `src/assets/abertura.jpg` é uma imagem da cena 3D do próprio site.
